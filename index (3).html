@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>MIXI — Pure. Natural. Real.</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gd:#0F5C32;--gm:#1A7A42;--gl:#5DCAA5;--gp:#A8D8B0;
+  --or:#FF8C00;--ol:#FFD580;--lm:#39FF6A;--yw:#FFE500;
+  --cr:#FDFAF4;--dk:#0A1A10;--tm:#1C2E20;--ts:#5A7A60;
+  --red:#E53935;--blue:#1565C0;--purple:#6A1B9A;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cr);color:var(--tm);overflow-x:hidden}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:var(--gm);border-radius:3px}
+
+/* ── OVERLAY ── */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:300;backdrop-filter:blur(3px)}
+.overlay.show{display:block}
+
+/* ── MODAL ── */
+.modal{
+  display:none;position:fixed;top:50%;left:50%;
+  transform:translate(-50%,-52%) scale(.96);
+  background:#fff;border-radius:22px;
+  box-shadow:0 32px 80px rgba(0,0,0,.18);
+  z-index:500;width:min(460px,94vw);
+  transition:transform .25s,opacity .25s;opacity:0;
+  max-height:92vh;overflow-y:auto;
+}
+.modal.show{display:block;transform:translate(-50%,-50%) scale(1);opacity:1}
+.modal-hd{padding:26px 28px 0;display:flex;align-items:center;justify-content:space-between}
+.modal-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:var(--gd)}
+.modal-x{background:none;border:none;font-size:20px;cursor:pointer;color:var(--ts);line-height:1}
+.modal-bd{padding:20px 28px 28px}
+
+/* ── FORM ── */
+.fg{margin-bottom:15px}
+.fl{display:block;font-size:12px;font-weight:500;color:var(--ts);margin-bottom:5px;letter-spacing:.4px}
+.fi{width:100%;padding:11px 14px;border-radius:10px;border:1.5px solid rgba(15,92,50,.15);font-family:'DM Sans',sans-serif;font-size:14px;background:var(--cr);color:var(--tm);outline:none;transition:border-color .2s}
+.fi:focus{border-color:var(--gm)}
+.fi:read-only{opacity:.6}
+textarea.fi{resize:vertical;min-height:80px}
+.fdiv{text-align:center;color:var(--ts);font-size:12px;margin:14px 0;position:relative}
+.fdiv::before,.fdiv::after{content:'';position:absolute;top:50%;width:38%;height:1px;background:rgba(0,0,0,.08)}
+.fdiv::before{left:0}.fdiv::after{right:0}
+.fsw{text-align:center;font-size:13px;margin-top:14px;color:var(--ts)}
+.fsw a{color:var(--gm);cursor:pointer;font-weight:500}
+.ferr{color:var(--red);font-size:12px;margin-top:5px}
+.fok{color:var(--gm);font-size:12px;margin-top:5px}
+
+/* ── BUTTONS ── */
+.btn{display:block;width:100%;padding:13px 28px;border-radius:100px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;border:none;cursor:pointer;text-align:center;transition:all .2s;text-decoration:none}
+.btn-p{background:var(--gd);color:#fff}.btn-p:hover{background:var(--gm);transform:translateY(-1px);box-shadow:0 8px 24px rgba(15,92,50,.25)}
+.btn-g{background:none;border:1.5px solid var(--gd);color:var(--gd)}.btn-g:hover{background:rgba(15,92,50,.06)}
+.btn-sm{padding:8px 18px;font-size:13px;width:auto;display:inline-block}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:#c62828}
+.btn-google{width:100%;padding:11px;border-radius:10px;border:1.5px solid rgba(0,0,0,.1);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;transition:background .2s,box-shadow .2s}
+.btn-google:hover{background:#f8f8f8;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:14px 44px;background:rgba(253,250,244,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(15,92,50,.1);transition:box-shadow .3s}
+nav.scrolled{box-shadow:0 4px 24px rgba(15,92,50,.08)}
+.nav-logo{display:flex;align-items:center;gap:9px;text-decoration:none;cursor:pointer}
+.nav-logo svg{width:38px;height:38px}
+.nlt{font-family:'Playfair Display',serif;font-size:19px;font-weight:900;color:var(--gd);letter-spacing:3px}
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none}
+.nav-links a{text-decoration:none;font-size:13px;font-weight:500;color:var(--ts);cursor:pointer;transition:color .2s}
+.nav-links a:hover{color:var(--gd)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.nic{position:relative;background:none;border:none;cursor:pointer;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;transition:background .2s}
+.nic:hover{background:rgba(15,92,50,.08)}
+.badge{position:absolute;top:3px;right:3px;background:var(--or);color:#fff;font-size:9px;font-weight:700;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.nav-sb{background:var(--gd);color:#fff;padding:9px 20px;border-radius:100px;font-size:12px;font-weight:500;border:none;cursor:pointer;transition:background .2s;font-family:'DM Sans',sans-serif}
+.nav-sb:hover{background:var(--gm)}
+.nav-av{width:36px;height:36px;border-radius:50%;background:var(--gd);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;cursor:pointer;border:2px solid var(--gl);overflow:hidden}
+.nav-av img{width:100%;height:100%;object-fit:cover}
+.ham{display:none;background:none;border:none;cursor:pointer;font-size:21px;color:var(--gd)}
+
+/* ── DRAWERS ── */
+.drawer{position:fixed;top:0;right:-440px;width:440px;height:100vh;background:#fff;z-index:450;box-shadow:-8px 0 40px rgba(0,0,0,.14);transition:right .35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
+.drawer.open{right:0}
+.dh{padding:22px 26px;border-bottom:1px solid rgba(0,0,0,.07);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.dh h3{font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:var(--gd)}
+.dc{cursor:pointer;background:none;border:none;font-size:20px;color:var(--ts)}
+.dbody{flex:1;overflow-y:auto;padding:18px 26px}
+.dfooter{padding:18px 26px;border-top:1px solid rgba(0,0,0,.07);flex-shrink:0}
+
+/* ── CART ITEMS ── */
+.ci{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid rgba(0,0,0,.05)}
+.ci-img{font-size:32px;width:54px;height:54px;background:var(--cr);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ci-info{flex:1}
+.ci-name{font-weight:600;font-size:14px;margin-bottom:3px}
+.ci-price{font-size:13px;color:var(--or);font-weight:600}
+.qty-row{display:flex;align-items:center;gap:8px;margin-top:7px}
+.qb{width:24px;height:24px;border-radius:50%;border:1px solid rgba(15,92,50,.2);background:none;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center}
+.qb:hover{background:var(--cr)}
+.qn{font-size:13px;font-weight:600;min-width:18px;text-align:center}
+.ci-del{background:none;border:none;cursor:pointer;color:#ddd;font-size:16px;transition:color .2s}
+.ci-del:hover{color:var(--red)}
+.empty-state{text-align:center;padding:50px 16px}
+.empty-icon{font-size:50px;margin-bottom:14px}
+.cart-total-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.ct-label{font-size:14px;font-weight:500;color:var(--ts)}
+.ct-val{font-family:'Playfair Display',serif;font-size:24px;font-weight:900;color:var(--gd)}
+
+/* ── PROFILE DRAWER ── */
+.pdrawer{position:fixed;top:0;right:-500px;width:500px;height:100vh;background:#fff;z-index:450;box-shadow:-8px 0 40px rgba(0,0,0,.14);transition:right .35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;overflow-y:auto}
+.pdrawer.open{right:0}
+.phd{padding:26px;background:var(--gd);color:#fff;position:relative;flex-shrink:0}
+.phd-close{position:absolute;top:18px;right:18px;background:rgba(255,255,255,.15);border:none;border-radius:50%;width:34px;height:34px;cursor:pointer;color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center}
+.av-wrap{position:relative;width:78px;height:78px;margin-bottom:12px}
+.av-big{width:78px;height:78px;border-radius:50%;background:rgba(255,255,255,.2);border:3px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;overflow:hidden}
+.av-big img{width:100%;height:100%;object-fit:cover}
+.av-edit{position:absolute;bottom:0;right:0;width:24px;height:24px;border-radius:50%;background:var(--or);border:2px solid #fff;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:11px}
+.pname{font-family:'Playfair Display',serif;font-size:20px;font-weight:900;margin-bottom:3px}
+.pemail{font-size:13px;opacity:.75}
+.pbody{padding:22px 26px;flex:1}
+.ptabs{display:flex;border-bottom:2px solid rgba(15,92,50,.1);margin-bottom:20px}
+.ptab{padding:9px 18px;font-size:13px;font-weight:500;cursor:pointer;color:var(--ts);border-bottom:2px solid transparent;margin-bottom:-2px;transition:color .2s,border-color .2s}
+.ptab.active{color:var(--gd);border-color:var(--gd)}
+.psec{margin-bottom:24px}
+.psec-title{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--ts);margin-bottom:12px}
+
+/* ── ORDER CARDS ── */
+.oc{background:var(--cr);border-radius:14px;padding:16px;margin-bottom:12px;border:1px solid rgba(15,92,50,.07)}
+.oc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.oc-id{font-size:13px;font-weight:700;color:var(--gd)}
+.oc-date{font-size:11px;color:var(--ts)}
+.os{display:inline-flex;align-items:center;gap:5px;padding:3px 11px;border-radius:100px;font-size:11px;font-weight:600}
+.os-pending{background:#FFF3E0;color:#E65100}
+.os-paid{background:#E3F2FD;color:var(--blue)}
+.os-confirmed{background:#E8F5E9;color:#2E7D32}
+.os-shipped{background:#E3F2FD;color:var(--blue)}
+.os-delivered{background:#F3E5F5;color:var(--purple)}
+.os-cancelled{background:#FFEBEE;color:var(--red)}
+.oc-items{font-size:12px;color:var(--ts);margin-bottom:10px;line-height:1.5}
+.oc-foot{display:flex;justify-content:space-between;align-items:center}
+.oc-total{font-size:14px;font-weight:700;color:var(--tm)}
+.track-btn{font-size:11px;padding:5px 14px;border-radius:100px;border:1px solid var(--gd);background:none;color:var(--gd);cursor:pointer;font-family:'DM Sans',sans-serif}
+
+/* ── TRACKING ── */
+.tsteps{display:flex;flex-direction:column}
+.tstep{display:flex;gap:12px;align-items:flex-start}
+.tdw{display:flex;flex-direction:column;align-items:center}
+.tdot{width:13px;height:13px;border-radius:50%;background:#ddd;flex-shrink:0;margin-top:3px}
+.tdot.done{background:var(--gm)}
+.tdot.active{background:var(--or);box-shadow:0 0 0 4px rgba(255,140,0,.2)}
+.tline{width:2px;height:26px;background:#eee}
+.tline.done{background:var(--gm)}
+.tinfo{padding-bottom:18px}
+.tlabel{font-size:12px;font-weight:600}
+.ttime{font-size:11px;color:var(--ts);margin-top:1px}
+
+/* ── PAYMENT MODAL ── */
+.pay-method{display:flex;gap:12px;margin-bottom:20px}
+.pay-opt{flex:1;padding:14px;border-radius:12px;border:2px solid rgba(15,92,50,.15);text-align:center;cursor:pointer;transition:border-color .2s,background .2s}
+.pay-opt.selected{border-color:var(--gd);background:rgba(15,92,50,.05)}
+.pay-opt-icon{font-size:28px;margin-bottom:6px}
+.pay-opt-name{font-size:13px;font-weight:600;color:var(--tm)}
+.pay-number{background:var(--cr);border-radius:10px;padding:14px;text-align:center;margin-bottom:16px}
+.pay-number-label{font-size:12px;color:var(--ts);margin-bottom:4px}
+.pay-number-val{font-size:20px;font-weight:700;color:var(--gd);letter-spacing:2px}
+.pay-copy{font-size:11px;color:var(--gm);cursor:pointer;margin-top:3px}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:110px 44px 80px;gap:60px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-200px;right:-200px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(93,202,165,.15) 0%,transparent 70%);pointer-events:none}
+.htag{display:inline-flex;align-items:center;gap:7px;background:rgba(15,92,50,.08);border:1px solid rgba(15,92,50,.14);padding:5px 14px;border-radius:100px;font-size:11px;font-weight:500;color:var(--gm);letter-spacing:2px;text-transform:uppercase;margin-bottom:24px;animation:fadeUp .6s ease both}
+.htag span{width:6px;height:6px;border-radius:50%;background:var(--lm);display:block;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.ht{font-family:'Playfair Display',serif;font-size:clamp(44px,5vw,78px);font-weight:900;line-height:1;color:var(--gd);margin-bottom:20px;animation:fadeUp .6s .1s ease both}
+.ht em{font-style:italic;color:var(--or)}
+.hs{font-size:16px;line-height:1.7;color:var(--ts);max-width:420px;margin-bottom:36px;font-weight:300;animation:fadeUp .6s .2s ease both}
+.hbtns{display:flex;gap:14px;flex-wrap:wrap;animation:fadeUp .6s .3s ease both}
+.hbp{background:var(--gd);color:#fff;padding:14px 32px;border-radius:100px;font-size:14px;font-weight:500;text-decoration:none;transition:background .2s,transform .2s,box-shadow .2s;cursor:pointer;border:none;font-family:'DM Sans',sans-serif}
+.hbp:hover{background:var(--gm);transform:translateY(-2px);box-shadow:0 12px 32px rgba(15,92,50,.25)}
+.hbg{border:1.5px solid var(--gd);color:var(--gd);padding:14px 32px;border-radius:100px;font-size:14px;font-weight:500;text-decoration:none;transition:background .2s,transform .2s;cursor:pointer;background:none;font-family:'DM Sans',sans-serif}
+.hbg:hover{background:rgba(15,92,50,.06);transform:translateY(-2px)}
+.hstats{display:flex;gap:36px;margin-top:48px;animation:fadeUp .6s .4s ease both}
+.sn{font-family:'Playfair Display',serif;font-size:30px;font-weight:900;color:var(--gd)}
+.sl{font-size:11px;color:var(--ts);letter-spacing:1px;text-transform:uppercase;margin-top:2px}
+.hv{display:flex;align-items:center;justify-content:center;animation:floatIn .8s .2s ease both;position:relative}
+.hv svg{width:min(440px,100%);filter:drop-shadow(0 32px 64px rgba(15,92,50,.2))}
+.fb{position:absolute;background:#fff;border-radius:14px;padding:9px 14px;box-shadow:0 8px 24px rgba(0,0,0,.1);font-size:12px;font-weight:500;display:flex;align-items:center;gap:7px;animation:float 4s ease-in-out infinite}
+.fb.b1{top:8%;right:-2%;animation-delay:0s}.fb.b2{bottom:18%;left:-4%;animation-delay:1.5s}.fb.b3{top:38%;right:-8%;animation-delay:.8s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes floatIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+
+/* ── MARQUEE ── */
+.mwrap{background:var(--gd);overflow:hidden;padding:13px 0}
+.mtrack{display:flex;animation:marquee 18s linear infinite;white-space:nowrap}
+.mi{font-family:Georgia,serif;font-size:17px;font-style:italic;color:var(--ol);padding:0 36px;flex-shrink:0}
+.md{color:var(--lm);font-style:normal}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── SECTIONS ── */
+section{padding:90px 44px}
+.stag{font-size:10px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--gl);margin-bottom:14px}
+.stitle{font-family:'Playfair Display',serif;font-size:clamp(32px,3.8vw,52px);font-weight:900;color:var(--gd);line-height:1.1;margin-bottom:18px}
+.ssub{font-size:15px;color:var(--ts);line-height:1.7;font-weight:300;max-width:480px}
+
+/* ── WHY ── */
+.why{background:#fff}
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;margin-top:56px}
+.wcards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.wcard{background:var(--cr);border-radius:18px;padding:24px;border:1px solid rgba(15,92,50,.07);transition:transform .3s,box-shadow .3s}
+.wcard:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(15,92,50,.1)}
+.wi{font-size:30px;margin-bottom:12px}
+.wcard h3{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--gd);margin-bottom:7px}
+.wcard p{font-size:13px;color:var(--ts);line-height:1.6}
+.wlist{list-style:none;display:flex;flex-direction:column;gap:12px;margin-top:22px}
+.wlist li{display:flex;align-items:center;gap:11px;font-size:14px}
+.ck{width:20px;height:20px;border-radius:50%;background:var(--gd);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ck::after{content:'✓';color:#fff;font-size:11px;font-weight:700}
+
+/* ── PRODUCTS ── */
+.products{background:var(--cr)}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:48px;flex-wrap:wrap;gap:18px}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pc{background:#fff;border-radius:22px;overflow:hidden;border:1px solid rgba(15,92,50,.07);transition:transform .3s,box-shadow .3s}
+.pc:hover{transform:translateY(-6px);box-shadow:0 24px 56px rgba(15,92,50,.12)}
+.pimg{height:190px;display:flex;align-items:center;justify-content:center;font-size:64px;position:relative}
+.pbadge{position:absolute;top:12px;left:12px;background:var(--gd);color:#fff;font-size:9px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:3px 10px;border-radius:100px}
+.wbtn{position:absolute;top:10px;right:10px;background:#fff;border:none;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,.1);transition:transform .2s}
+.wbtn:hover{transform:scale(1.15)}
+.pb{padding:20px}
+.pname{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--gd);margin-bottom:5px}
+.pdesc{font-size:12px;color:var(--ts);line-height:1.5;margin-bottom:16px}
+.pf{display:flex;align-items:center;justify-content:space-between}
+.pprice{font-family:'Playfair Display',serif;font-size:21px;font-weight:900;color:var(--or)}
+.prating{font-size:12px;color:var(--ts);margin-top:3px}
+.addbtn{background:var(--gd);color:#fff;border:none;border-radius:100px;padding:9px 18px;font-size:12px;font-weight:500;cursor:pointer;transition:background .2s,transform .2s;font-family:'DM Sans',sans-serif}
+.addbtn:hover{background:var(--gm);transform:scale(1.04)}
+
+/* ── HOW ── */
+.how{background:var(--gd);color:#fff}
+.how .stitle{color:#fff}
+.how .stag{color:var(--gp)}
+.hsteps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:56px;position:relative}
+.hsteps::before{content:'';position:absolute;top:34px;left:10%;right:10%;height:1px;background:rgba(255,255,255,.14)}
+.hstep{text-align:center}
+.hsnum{width:68px;height:68px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:var(--ol);margin:0 auto 18px;position:relative;z-index:1}
+.hstep h3{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;margin-bottom:8px}
+.hstep p{font-size:13px;color:var(--gp);line-height:1.6}
+
+/* ── TESTIMONIALS ── */
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.tc{background:var(--cr);border-radius:18px;padding:28px;border:1px solid rgba(15,92,50,.07)}
+.stars{color:var(--or);font-size:14px;margin-bottom:14px;letter-spacing:2px}
+.ttext{font-family:Georgia,serif;font-size:17px;font-style:italic;color:var(--tm);line-height:1.6;margin-bottom:18px}
+.tauth{display:flex;align-items:center;gap:11px}
+.tav{width:38px;height:38px;border-radius:50%;background:var(--gm);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:15px}
+.tname{font-weight:500;font-size:13px}
+.tloc{font-size:11px;color:var(--ts)}
+
+/* ── CTA BANNER ── */
+.ctab{background:linear-gradient(135deg,var(--gd) 0%,var(--gm) 100%);padding:72px 44px;text-align:center;position:relative;overflow:hidden}
+.ctab::before{content:'';position:absolute;top:-100px;left:-100px;width:400px;height:400px;border-radius:50%;background:rgba(57,255,106,.06)}
+.ctab h2{font-family:'Playfair Display',serif;font-size:clamp(28px,3.8vw,50px);font-weight:900;color:#fff;margin-bottom:14px;position:relative;z-index:1}
+.ctab h2 em{color:var(--ol);font-style:italic}
+.ctab p{color:var(--gp);font-size:15px;margin-bottom:36px;position:relative;z-index:1}
+
+/* ── FOOTER ── */
+footer{background:var(--dk);color:#fff;padding:64px 44px 36px}
+.fg2{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:52px;margin-bottom:48px}
+.fbrand p{font-size:13px;color:rgba(255,255,255,.5);line-height:1.7;margin:14px 0 20px}
+.fsc{display:flex;gap:10px}
+.fsb{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-size:13px;text-decoration:none;color:#fff;transition:border-color .2s,background .2s;cursor:pointer}
+.fsb:hover{border-color:var(--gl);background:rgba(93,202,165,.1)}
+.fc h4{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:16px}
+.fc ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.fc a{text-decoration:none;font-size:13px;color:rgba(255,255,255,.65);transition:color .2s;cursor:pointer}
+.fc a:hover{color:var(--gl)}
+.fbot{border-top:1px solid rgba(255,255,255,.07);padding-top:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.fbot p{font-size:12px;color:rgba(255,255,255,.3)}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:28px;right:28px;background:var(--gd);color:#fff;padding:12px 22px;border-radius:100px;font-size:13px;font-weight:500;box-shadow:0 12px 32px rgba(15,92,50,.3);transform:translateY(70px);opacity:0;transition:transform .3s,opacity .3s;z-index:600}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* ══════════════════════════════════════
+   ADMIN PANEL
+══════════════════════════════════════ */
+#adminPanel{display:none;position:fixed;inset:0;z-index:700;background:var(--dk)}
+.admin-layout{display:flex;height:100vh;overflow:hidden}
+
+/* Sidebar */
+.admin-sidebar{width:240px;background:#111c14;flex-shrink:0;display:flex;flex-direction:column;padding:0}
+.admin-logo{padding:22px 20px;border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;gap:10px}
+.admin-logo span{font-family:'Playfair Display',serif;font-size:18px;font-weight:900;color:var(--lm);letter-spacing:2px}
+.admin-badge{font-size:9px;background:var(--or);color:#fff;padding:2px 7px;border-radius:100px;font-weight:600;letter-spacing:1px}
+.admin-nav{flex:1;padding:16px 12px;overflow-y:auto}
+.anav-section{font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.3);padding:12px 8px 6px}
+.anav-item{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;cursor:pointer;color:rgba(255,255,255,.6);font-size:13px;font-weight:500;transition:background .2s,color .2s;margin-bottom:2px}
+.anav-item:hover{background:rgba(255,255,255,.06);color:#fff}
+.anav-item.active{background:rgba(57,255,106,.12);color:var(--lm)}
+.anav-item .ai{width:18px;text-align:center;font-size:16px}
+.admin-user{padding:16px;border-top:1px solid rgba(255,255,255,.07)}
+.admin-user-info{display:flex;align-items:center;gap:10px}
+.admin-av{width:36px;height:36px;border-radius:50%;background:var(--gm);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:14px}
+.admin-uname{font-size:13px;font-weight:600;color:#fff}
+.admin-urole{font-size:11px;color:rgba(255,255,255,.4)}
+.admin-logout{font-size:12px;color:rgba(255,255,255,.4);cursor:pointer;margin-top:6px;background:none;border:none;font-family:'DM Sans',sans-serif;transition:color .2s}
+.admin-logout:hover{color:var(--red)}
+
+/* Main content */
+.admin-main{flex:1;overflow-y:auto;background:#0f1a12}
+.admin-topbar{padding:18px 28px;background:#0f1a12;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+.admin-page-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:#fff}
+.admin-content{padding:24px 28px}
+
+/* Stats cards */
+.stat-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.stat-card{background:#162019;border-radius:16px;padding:20px;border:1px solid rgba(255,255,255,.06)}
+.sc-icon{font-size:28px;margin-bottom:12px}
+.sc-num{font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:#fff;margin-bottom:4px}
+.sc-label{font-size:12px;color:rgba(255,255,255,.45);letter-spacing:.5px}
+.sc-trend{font-size:11px;margin-top:8px}
+.sc-up{color:var(--lm)}.sc-down{color:var(--red)}
+
+/* Admin table */
+.admin-table-wrap{background:#162019;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.06);margin-bottom:24px}
+.admin-table-header{padding:18px 20px;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:space-between}
+.admin-table-header h3{font-size:15px;font-weight:600;color:#fff}
+.admin-search{padding:8px 14px;border-radius:100px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-family:'DM Sans',sans-serif;font-size:13px;outline:none;width:200px}
+.admin-search::placeholder{color:rgba(255,255,255,.3)}
+table{width:100%;border-collapse:collapse}
+th{padding:12px 18px;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.35);text-align:left;background:#111c14}
+td{padding:14px 18px;font-size:13px;color:rgba(255,255,255,.8);border-bottom:1px solid rgba(255,255,255,.04)}
+tr:hover td{background:rgba(255,255,255,.02)}
+.td-name{font-weight:600;color:#fff}
+.td-img{width:40px;height:40px;border-radius:8px;font-size:22px;display:flex;align-items:center;justify-content:center;background:#0f1a12}
+
+/* Admin product form */
+.admin-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.admin-fi{width:100%;padding:11px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-family:'DM Sans',sans-serif;font-size:13px;outline:none;transition:border-color .2s}
+.admin-fi:focus{border-color:var(--lm)}
+.admin-fi::placeholder{color:rgba(255,255,255,.3)}
+.admin-fi-label{display:block;font-size:11px;font-weight:500;color:rgba(255,255,255,.45);margin-bottom:5px;letter-spacing:.4px}
+.admin-fg{margin-bottom:14px}
+.admin-select{appearance:none;cursor:pointer}
+.admin-btn{padding:10px 22px;border-radius:100px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;transition:all .2s}
+.admin-btn-g{background:var(--lm);color:var(--dk)}.admin-btn-g:hover{background:#2ae05a}
+.admin-btn-r{background:rgba(229,57,53,.15);color:var(--red);border:1px solid rgba(229,57,53,.2)}.admin-btn-r:hover{background:rgba(229,57,53,.25)}
+.admin-btn-b{background:rgba(21,101,192,.2);color:#90CAF9;border:1px solid rgba(21,101,192,.2)}.admin-btn-b:hover{background:rgba(21,101,192,.35)}
+
+/* Order status badge */
+.ab-pending{background:#FFF3E0;color:#E65100}
+.ab-paid{background:rgba(21,101,192,.15);color:#90CAF9}
+.ab-confirmed{background:rgba(46,125,50,.15);color:var(--lm)}
+.ab-shipped{background:rgba(25,118,210,.15);color:#64B5F6}
+.ab-delivered{background:rgba(106,27,154,.15);color:#CE93D8}
+.ab-cancelled{background:rgba(229,57,53,.15);color:#EF9A9A}
+.admin-status-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:600}
+
+/* Charts area */
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+.chart-box{background:#162019;border-radius:16px;padding:20px;border:1px solid rgba(255,255,255,.06)}
+.chart-box h3{font-size:14px;font-weight:600;color:#fff;margin-bottom:16px}
+.bar-chart{display:flex;align-items:flex-end;gap:8px;height:100px}
+.bar-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px}
+.bar{background:linear-gradient(to top,var(--gm),var(--lm));border-radius:4px 4px 0 0;width:100%;min-height:4px;transition:height .5s}
+.bar-label{font-size:10px;color:rgba(255,255,255,.4)}
+.donut-wrap{display:flex;align-items:center;gap:20px}
+.donut-legend{display:flex;flex-direction:column;gap:8px}
+.dl-item{display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(255,255,255,.6)}
+.dl-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+
+/* Toggle switch */
+.toggle-wrap{display:flex;align-items:center;gap:8px}
+.toggle{width:40px;height:22px;background:rgba(255,255,255,.1);border-radius:100px;position:relative;cursor:pointer;transition:background .2s}
+.toggle.on{background:var(--gm)}
+.toggle::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
+.toggle.on::after{transform:translateX(18px)}
+
+/* Responsive */
+@media(max-width:900px){
+  nav{padding:13px 18px}
+  .nav-links{display:none}
+  .ham{display:block}
+  .hero{grid-template-columns:1fr;padding:95px 20px 60px;text-align:center}
+  .hbtns,.hstats{justify-content:center}
+  .hv{order:-1}
+  .hv svg{width:220px}
+  .fb{display:none}
+  .wgrid{grid-template-columns:1fr;gap:36px}
+  .wcards{grid-template-columns:1fr 1fr}
+  .pgrid{grid-template-columns:1fr 1fr}
+  .hsteps{grid-template-columns:1fr 1fr}
+  .hsteps::before{display:none}
+  .tgrid{grid-template-columns:1fr}
+  .fg2{grid-template-columns:1fr 1fr;gap:32px}
+  section{padding:64px 20px}
+  .drawer{width:100vw;right:-100vw}
+  .pdrawer{width:100vw;right:-100vw}
+  .admin-sidebar{width:200px}
+  .stat-cards{grid-template-columns:1fr 1fr}
+  .chart-grid{grid-template-columns:1fr}
+  .admin-form-grid{grid-template-columns:1fr}
+}
+@media(max-width:540px){
+  .pgrid,.wcards,.fg2,.stat-cards,.hsteps{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+<!-- ══════════════════════════════════════════
+     AUTH MODAL
+══════════════════════════════════════════ -->
+<div class="modal" id="authModal">
+  <div class="modal-hd">
+    <span class="modal-title" id="authTitle">Welcome Back</span>
+    <button class="modal-x" onclick="closeModal('authModal')">✕</button>
+  </div>
+  <div class="modal-bd">
+    <!-- LOGIN -->
+    <div id="loginForm">
+      <button class="btn-google" onclick="googleLogin()">
+        <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 7.9 3l5.7-5.7C34.5 6.5 29.5 4 24 4 12.95 4 4 12.95 4 24s8.95 20 20 20 20-8.95 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 16.1 19 13 24 13c3.1 0 5.8 1.1 7.9 3l5.7-5.7C34.5 6.5 29.5 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.3 35.3 26.8 36 24 36c-5.2 0-9.7-3.3-11.3-8H6.3C9.7 35.7 16.3 40 24 40v4z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4.1 5.6l6.2 5.2C37.3 39.1 44 34 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg>
+        Continue with Google
+      </button>
+      <div class="fdiv">or sign in with email</div>
+      <div class="fg"><label class="fl">Email</label><input class="fi" type="email" id="lEmail" placeholder="you@gmail.com"/></div>
+      <div class="fg"><label class="fl">Password</label><input class="fi" type="password" id="lPass" placeholder="••••••••"/></div>
+      <div id="lErr" class="ferr" style="display:none"></div>
+      <button class="btn btn-p" onclick="doLogin()" style="margin-top:10px">Sign In</button>
+      <div class="fsw">No account? <a onclick="switchAuth('reg')">Create one</a></div>
+    </div>
+    <!-- REGISTER -->
+    <div id="regForm" style="display:none">
+      <button class="btn-google" onclick="googleLogin()">
+        <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 7.9 3l5.7-5.7C34.5 6.5 29.5 4 24 4 12.95 4 4 12.95 4 24s8.95 20 20 20 20-8.95 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 16.1 19 13 24 13c3.1 0 5.8 1.1 7.9 3l5.7-5.7C34.5 6.5 29.5 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.3 35.3 26.8 36 24 36c-5.2 0-9.7-3.3-11.3-8H6.3C9.7 35.7 16.3 40 24 40v4z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4.1 5.6l6.2 5.2C37.3 39.1 44 34 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg>
+        Sign up with Google
+      </button>
+      <div class="fdiv">or register with email</div>
+      <div class="fg"><label class="fl">Full Name</label><input class="fi" type="text" id="rName" placeholder="Your full name"/></div>
+      <div class="fg"><label class="fl">Email</label><input class="fi" type="email" id="rEmail" placeholder="you@gmail.com"/></div>
+      <div class="fg"><label class="fl">Password</label><input class="fi" type="password" id="rPass" placeholder="Min 6 characters"/></div>
+      <div id="rErr" class="ferr" style="display:none"></div>
+      <button class="btn btn-p" onclick="doReg()" style="margin-top:10px">Create Account</button>
+      <div class="fsw">Already have account? <a onclick="switchAuth('login')">Sign in</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAYMENT MODAL
+══════════════════════════════════════════ -->
+<div class="modal" id="payModal">
+  <div class="modal-hd">
+    <span class="modal-title">Complete Payment</span>
+    <button class="modal-x" onclick="closeModal('payModal')">✕</button>
+  </div>
+  <div class="modal-bd">
+    <p style="font-size:13px;color:var(--ts);margin-bottom:16px">Choose your payment method and send money to the number below.</p>
+    <div class="pay-method">
+      <div class="pay-opt selected" onclick="selPayMethod(this,'bkash')" id="pm-bkash">
+        <div class="pay-opt-icon">📱</div>
+        <div class="pay-opt-name">bKash</div>
+      </div>
+      <div class="pay-opt" onclick="selPayMethod(this,'nagad')" id="pm-nagad">
+        <div class="pay-opt-icon">💳</div>
+        <div class="pay-opt-name">Nagad</div>
+      </div>
+      <div class="pay-opt" onclick="selPayMethod(this,'cod')" id="pm-cod">
+        <div class="pay-opt-icon">💵</div>
+        <div class="pay-opt-name">Cash on Delivery</div>
+      </div>
+    </div>
+    <div id="payOnlineSection">
+      <div class="pay-number">
+        <div class="pay-number-label" id="payMethodLabel">Send money via bKash to:</div>
+        <div class="pay-number-val" id="payNumber">01712-345678</div>
+        <div class="pay-copy" onclick="copyNumber()">📋 Copy Number</div>
+      </div>
+      <div style="background:rgba(15,92,50,.07);border-radius:10px;padding:12px;margin-bottom:16px;font-size:12px;color:var(--ts)">
+        📌 Send <strong id="payAmount" style="color:var(--gd)">৳ 0</strong> and paste your Transaction ID below. We'll confirm your order within 1 hour.
+      </div>
+      <div class="fg"><label class="fl">Transaction ID</label><input class="fi" type="text" id="txnId" placeholder="e.g. 8GA12XXXXX"/></div>
+    </div>
+    <div id="payCodSection" style="display:none">
+      <div style="background:rgba(15,92,50,.07);border-radius:10px;padding:16px;margin-bottom:16px;font-size:13px;color:var(--ts);line-height:1.6">
+        💵 You can pay <strong style="color:var(--gd)" id="codAmount">৳ 0</strong> in cash when your order arrives at your doorstep. Our delivery agent will collect payment.
+      </div>
+    </div>
+    <div class="fg"><label class="fl">Delivery Address</label><input class="fi" type="text" id="payAddr" placeholder="Your full delivery address"/></div>
+    <div class="fg"><label class="fl">Phone Number</label><input class="fi" type="tel" id="payPhone" placeholder="+880 1xxx xxxxxx"/></div>
+    <div id="payErr" class="ferr" style="display:none"></div>
+    <button class="btn btn-p" onclick="submitOrder()">Place Order ✓</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PRODUCT DETAIL MODAL
+══════════════════════════════════════════ -->
+<div class="modal" id="prodModal" style="width:min(560px,94vw)">
+  <div class="modal-hd">
+    <span class="modal-title" id="prodModalTitle">Product</span>
+    <button class="modal-x" onclick="closeModal('prodModal')">✕</button>
+  </div>
+  <div class="modal-bd" id="prodModalBody"></div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     NAV
+══════════════════════════════════════════ -->
+<nav id="navbar">
+  <a class="nav-logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+      <defs><clipPath id="nlc"><path d="M250 30 Q390 65 405 205 Q405 355 250 460 Q95 355 95 205 Q95 65 250 30Z"/></clipPath></defs>
+      <path d="M250 30 Q390 65 405 205 Q405 355 250 460 Q95 355 95 205 Q95 65 250 30Z" fill="#0F5C32"/>
+      <path d="M250 55 Q372 86 385 207 Q385 335 250 432 Q115 335 115 207 Q115 86 250 55Z" fill="#1A7A42" opacity="0.5"/>
+      <g clip-path="url(#nlc)">
+        <line x1="250" y1="32" x2="250" y2="458" stroke="#094D28" stroke-width="2" opacity="0.35"/>
+        <ellipse cx="250" cy="210" rx="84" ry="104" fill="#FF8C00"/>
+        <ellipse cx="226" cy="172" rx="30" ry="40" fill="#FFD580" opacity="0.42"/>
+      </g>
+      <line x1="250" y1="107" x2="250" y2="84" stroke="#0F5C32" stroke-width="4" stroke-linecap="round"/>
+      <text x="163" y="326" font-family="Georgia,serif" font-size="82" font-weight="900" fill="#39FF6A">M</text>
+      <text x="228" y="326" font-family="Georgia,serif" font-size="82" font-weight="900" fill="#FFFFFF">I</text>
+      <text x="246" y="326" font-family="Georgia,serif" font-size="82" font-weight="900" fill="#FFE500">X</text>
+      <text x="310" y="326" font-family="Georgia,serif" font-size="82" font-weight="900" fill="#FFFFFF">I</text>
+      <line x1="163" y1="336" x2="337" y2="336" stroke="#FFD580" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="163" cy="336" r="7" fill="#39FF6A"/>
+      <circle cx="337" cy="336" r="7" fill="#FFE500"/>
+    </svg>
+    <span class="nlt">MIXI</span>
+  </a>
+  <ul class="nav-links">
+    <li><a onclick="scrollTo('products')">Products</a></li>
+    <li><a onclick="scrollTo('why')">Why MIXI</a></li>
+    <li><a onclick="scrollTo('how')">How It Works</a></li>
+    <li><a onclick="scrollTo('reviews')">Reviews</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nic" onclick="openWishlist()" title="Saved"><span>🤍</span><span class="badge" id="wBadge" style="display:none">0</span></button>
+    <button class="nic" onclick="openCart()" title="Cart"><span>🛒</span><span class="badge" id="cBadge" style="display:none">0</span></button>
+    <div id="navAuth"><button class="nav-sb" onclick="openModal('authModal')">Sign In</button></div>
+    <button class="ham" onclick="toggleMob()">☰</button>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     CART DRAWER
+══════════════════════════════════════════ -->
+<div class="drawer" id="cartDraw">
+  <div class="dh"><h3>🛒 Your Cart</h3><button class="dc" onclick="closeDrawers()">✕</button></div>
+  <div class="dbody" id="cartBody"></div>
+  <div class="dfooter" id="cartFoot" style="display:none">
+    <div class="cart-total-row"><span class="ct-label">Total</span><span class="ct-val" id="cartTotal">৳ 0</span></div>
+    <button class="btn btn-p" onclick="openPayment()">Checkout →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     WISHLIST DRAWER
+══════════════════════════════════════════ -->
+<div class="drawer" id="wishDraw">
+  <div class="dh"><h3>🤍 Saved for Later</h3><button class="dc" onclick="closeDrawers()">✕</button></div>
+  <div class="dbody" id="wishBody"></div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PROFILE DRAWER
+══════════════════════════════════════════ -->
+<div class="pdrawer" id="profDraw">
+  <div class="phd">
+    <button class="phd-close" onclick="closeDrawers()">✕</button>
+    <div class="av-wrap">
+      <div class="av-big" id="bigAv">U</div>
+      <label class="av-edit" for="avUp" title="Change photo">📷</label>
+      <input type="file" id="avUp" accept="image/*" style="display:none" onchange="uploadAv(event)"/>
+    </div>
+    <div class="pname" id="pName">Your Name</div>
+    <div class="pemail" id="pEmail">email@gmail.com</div>
+  </div>
+  <div class="pbody">
+    <div class="ptabs">
+      <div class="ptab active" onclick="switchPTab('profile')">Profile</div>
+      <div class="ptab" onclick="switchPTab('orders')">My Orders</div>
+      <div class="ptab" onclick="switchPTab('tracking')">Track Order</div>
+    </div>
+    <!-- PROFILE TAB -->
+    <div id="ptab-profile">
+      <div class="psec"><div class="psec-title">Personal Info</div>
+        <div class="fg"><label class="fl">Full Name</label><input class="fi" type="text" id="eName"/></div>
+        <div class="fg"><label class="fl">Phone</label><input class="fi" type="tel" id="ePhone" placeholder="+880 1xxx xxxxxx"/></div>
+        <div class="fg"><label class="fl">Delivery Address</label><input class="fi" type="text" id="eAddr" placeholder="Your full address"/></div>
+        <div class="fg"><label class="fl">Email</label><input class="fi" type="email" id="eEmail" readonly/></div>
+      </div>
+      <button class="btn btn-p" onclick="saveProfile()" style="margin-bottom:10px">Save Changes</button>
+      <button class="btn btn-g" onclick="logOut()">Sign Out</button>
+    </div>
+    <!-- ORDERS TAB -->
+    <div id="ptab-orders" style="display:none">
+      <div id="ordersList"></div>
+    </div>
+    <!-- TRACKING TAB -->
+    <div id="ptab-tracking" style="display:none">
+      <p style="font-size:13px;color:var(--ts);margin-bottom:16px">Select an order to view live tracking.</p>
+      <div id="trackContent"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MAIN WEBSITE
+══════════════════════════════════════════ -->
+<div id="mainSite">
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div>
+    <div class="htag"><span></span> 100% Chemical Free</div>
+    <h1 class="ht">Pure Fruits.<br/><em>Real Goodness.</em><br/>Nothing Else.</h1>
+    <p class="hs">MIXI brings you premium fruit powders and natural smoothie blends — made from real fruits, zero chemicals, zero compromises. Pure nature in every sip.</p>
+    <div class="hbtns">
+      <button class="hbp" onclick="scrollTo('products')">Shop Products</button>
+      <button class="hbg" onclick="scrollTo('why')">Learn More</button>
+    </div>
+    <div class="hstats">
+      <div><div class="sn">100%</div><div class="sl">Natural</div></div>
+      <div><div class="sn">0</div><div class="sl">Chemicals</div></div>
+      <div><div class="sn">5000+</div><div class="sl">Customers</div></div>
+    </div>
+  </div>
+  <div class="hv">
+    <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+      <defs><clipPath id="hlc"><path d="M250 30 Q390 65 405 205 Q405 355 250 460 Q95 355 95 205 Q95 65 250 30Z"/></clipPath></defs>
+      <path d="M250 30 Q390 65 405 205 Q405 355 250 460 Q95 355 95 205 Q95 65 250 30Z" fill="#0F5C32"/>
+      <path d="M250 55 Q372 86 385 207 Q385 335 250 432 Q115 335 115 207 Q115 86 250 55Z" fill="#1A7A42" opacity="0.5"/>
+      <g clip-path="url(#hlc)">
+        <line x1="250" y1="32" x2="250" y2="458" stroke="#094D28" stroke-width="2" opacity="0.35" stroke-linecap="round"/>
+        <line x1="250" y1="115" x2="318" y2="158" stroke="#094D28" stroke-width="1.2" opacity="0.25" stroke-linecap="round"/>
+        <line x1="250" y1="115" x2="182" y2="158" stroke="#094D28" stroke-width="1.2" opacity="0.25" stroke-linecap="round"/>
+        <ellipse cx="250" cy="210" rx="84" ry="104" fill="#FF8C00"/>
+        <ellipse cx="226" cy="172" rx="30" ry="40" fill="#FFD580" opacity="0.42"/>
+        <ellipse cx="274" cy="248" rx="40" ry="44" fill="#CC5F00" opacity="0.3"/>
+      </g>
+      <line x1="250" y1="107" x2="250" y2="84" stroke="#0F5C32" stroke-width="4" stroke-linecap="round"/>
+      <path d="M250 92 Q262 82 270 87" fill="none" stroke="#0F5C32" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M250 30 Q260 12 268 20 Q259 32 250 30Z" fill="#5DCAA5" opacity="0.9"/>
+      <path d="M250 30 Q240 12 232 20 Q241 32 250 30Z" fill="#5DCAA5" opacity="0.9"/>
+      <path d="M250 460 Q260 478 268 470 Q259 458 250 460Z" fill="#5DCAA5" opacity="0.9"/>
+      <path d="M250 460 Q240 478 232 470 Q241 458 250 460Z" fill="#5DCAA5" opacity="0.9"/>
+      <text x="163" y="326" font-family="Georgia,serif" font-size="82" font-weight="900" fill="#39FF6A">M</text>
+      <text x="228" y="326" font-family="Georgia,serif" font-size="82" font-weight="900" fill="#FFFFFF">I</text>
+      <text x="246" y="326" font-family="Georgia,serif" font-size="82" font-weight="900" fill="#FFE500">X</text>
+      <text x="310" y="326" font-family="Georgia,serif" font-size="82" font-weight="900" fill="#FFFFFF">I</text>
+      <line x1="163" y1="336" x2="337" y2="336" stroke="#FFD580" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="163" cy="336" r="7" fill="#39FF6A"/>
+      <circle cx="337" cy="336" r="7" fill="#FFE500"/>
+      <text x="250" y="368" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-style="italic" fill="#A8D8B0" letter-spacing="4">natural</text>
+    </svg>
+    <div class="fb b1">🥭 Mango Powder</div>
+    <div class="fb b2">🍓 Strawberry Blend</div>
+    <div class="fb b3">🍌 Banana Smoothie</div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mwrap"><div class="mtrack">
+  <span class="mi">Pure Fruits <span class="md">✦</span></span><span class="mi">No Chemicals <span class="md">✦</span></span><span class="mi">100% Natural <span class="md">✦</span></span><span class="mi">Real Goodness <span class="md">✦</span></span><span class="mi">All Bangladesh <span class="md">✦</span></span><span class="mi">bKash · Nagad · COD <span class="md">✦</span></span>
+  <span class="mi">Pure Fruits <span class="md">✦</span></span><span class="mi">No Chemicals <span class="md">✦</span></span><span class="mi">100% Natural <span class="md">✦</span></span><span class="mi">Real Goodness <span class="md">✦</span></span><span class="mi">All Bangladesh <span class="md">✦</span></span><span class="mi">bKash · Nagad · COD <span class="md">✦</span></span>
+</div></div>
+
+<!-- WHY -->
+<section class="why" id="why">
+  <div class="stag">Why Choose Us</div>
+  <div class="wgrid">
+    <div>
+      <h2 class="stitle">Nature's Best,<br/><em style="font-style:italic;color:var(--or)">In Every Sip</em></h2>
+      <p class="ssub">We believe food should be as close to nature as possible. Every MIXI product is made with real fruits — no fillers, no artificial flavors.</p>
+      <ul class="wlist">
+        <li><span class="ck"></span> Zero artificial colors or preservatives</li>
+        <li><span class="ck"></span> Cold-processed to retain maximum nutrients</li>
+        <li><span class="ck"></span> Sourced from local fruit farms</li>
+        <li><span class="ck"></span> Lab-tested for purity and safety</li>
+        <li><span class="ck"></span> 7-day satisfaction guarantee</li>
+      </ul>
+    </div>
+    <div class="wcards">
+      <div class="wcard"><div class="wi">🌿</div><h3>100% Natural</h3><p>Every ingredient straight from nature. No synthetic additives, ever.</p></div>
+      <div class="wcard"><div class="wi">🧪</div><h3>Zero Chemicals</h3><p>No preservatives, no artificial flavors — just pure fruit goodness.</p></div>
+      <div class="wcard"><div class="wi">⚡</div><h3>Nutrient Rich</h3><p>Cold-processed to keep vitamins and minerals fully intact.</p></div>
+      <div class="wcard"><div class="wi">🚚</div><h3>All Bangladesh</h3><p>Fast delivery to every corner of Bangladesh — to your door.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="ph">
+    <div><div class="stag">Our Products</div><h2 class="stitle">Pure Fruit,<br/>Pure Power</h2></div>
+    <p class="ssub">All MIXI products are handcrafted from real fruits with zero chemicals. Mix with water, milk, or yogurt — perfect anytime.</p>
+  </div>
+  <div class="pgrid" id="prodGrid"></div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="stag">Simple Process</div>
+  <h2 class="stitle">Order in Minutes,<br/>Delivered to Your Door</h2>
+  <div class="hsteps">
+    <div class="hstep"><div class="hsnum">01</div><h3>Choose Product</h3><p>Browse our range of 100% natural fruit powders and smoothie blends.</p></div>
+    <div class="hstep"><div class="hsnum">02</div><h3>Place Order</h3><p>Order online — simple, fast, no hassle.</p></div>
+    <div class="hstep"><div class="hsnum">03</div><h3>Pay Your Way</h3><p>Send via bKash or Nagad, paste Transaction ID. COD also available.</p></div>
+    <div class="hstep"><div class="hsnum">04</div><h3>Get Delivered</h3><p>Fast delivery anywhere in Bangladesh — fresh to your doorstep.</p></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" style="background:#fff">
+  <div style="text-align:center;margin-bottom:12px"><div class="stag" style="display:inline-block">Customer Love</div></div>
+  <h2 class="stitle" style="text-align:center">What Our Customers Say</h2>
+  <div class="tgrid">
+    <div class="tc"><div class="stars">★★★★★</div><div class="ttext">"MIXI mango powder is incredible. I can taste the difference — pure and fresh, nothing artificial."</div><div class="tauth"><div class="tav">R</div><div><div class="tname">Raisa Akter</div><div class="tloc">Dhaka</div></div></div></div>
+    <div class="tc"><div class="stars">★★★★★</div><div class="ttext">"I use it for my baby's food — completely safe knowing there are zero chemicals. Truly natural!"</div><div class="tauth"><div class="tav">F</div><div><div class="tname">Farhan Islam</div><div class="tloc">Chittagong</div></div></div></div>
+    <div class="tc"><div class="stars">★★★★★</div><div class="ttext">"Fast delivery, great packaging and the strawberry blend tastes like fresh fruit. Will order again!"</div><div class="tauth"><div class="tav">N</div><div><div class="tname">Nusrat Jahan</div><div class="tloc">Sylhet</div></div></div></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="ctab">
+  <h2>Ready to Go <em>Natural?</em></h2>
+  <p>Join 5,000+ happy customers across Bangladesh. Order today, delivered tomorrow.</p>
+  <button class="hbp" onclick="scrollTo('products')" style="display:inline-block">Shop MIXI Now →</button>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fg2">
+    <div class="fbrand">
+      <svg width="44" height="44" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+        <defs><clipPath id="flc"><path d="M250 30 Q390 65 405 205 Q405 355 250 460 Q95 355 95 205 Q95 65 250 30Z"/></clipPath></defs>
+        <path d="M250 30 Q390 65 405 205 Q405 355 250 460 Q95 355 95 205 Q95 65 250 30Z" fill="#1A7A42"/>
+        <g clip-path="url(#flc)"><ellipse cx="250" cy="210" rx="84" ry="104" fill="#FF8C00"/></g>
+        <text x="163" y="326" font-family="Georgia,serif" font-size="82" font-weight="900" fill="#39FF6A">M</text>
+        <text x="228" y="326" font-family="Georgia,serif" font-size="82" font-weight="900" fill="#FFFFFF">I</text>
+        <text x="246" y="326" font-family="Georgia,serif" font-size="82" font-weight="900" fill="#FFE500">X</text>
+        <text x="310" y="326" font-family="Georgia,serif" font-size="82" font-weight="900" fill="#FFFFFF">I</text>
+      </svg>
+      <p>Pure fruit powders and natural smoothie blends — made with real fruits, zero chemicals, all across Bangladesh.</p>
+      <div class="fsc"><div class="fsb">f</div><div class="fsb">ig</div><div class="fsb">w</div></div>
+    </div>
+    <div class="fc"><h4>Products</h4><ul><li><a>Mango Powder</a></li><li><a>Strawberry Blend</a></li><li><a>Banana Smoothie</a></li><li><a>Guava Powder</a></li><li><a>Orange Powder</a></li></ul></div>
+    <div class="fc"><h4>Company</h4><ul><li><a>About MIXI</a></li><li><a>Our Story</a></li><li><a>Contact Us</a></li><li><a onclick="openAdmin()">Admin</a></li></ul></div>
+    <div class="fc"><h4>Support</h4><ul><li><a>How to Order</a></li><li><a>Shipping Info</a></li><li><a>Returns (7 days)</a></li><li><a>bKash / Nagad / COD</a></li></ul></div>
+  </div>
+  <div class="fbot"><p>© 2026 MIXI Natural Store. All rights reserved.</p><p>Made with 🌿 in Bangladesh</p></div>
+</footer>
+
+</div><!-- end #mainSite -->
+
+<!-- ══════════════════════════════════════════
+     ADMIN PANEL
+══════════════════════════════════════════ -->
+<div id="adminPanel">
+  <div class="admin-layout">
+    <!-- SIDEBAR -->
+    <div class="admin-sidebar">
+      <div class="admin-logo">
+        <span>MIXI</span>
+        <span class="admin-badge">ADMIN</span>
+      </div>
+      <div class="admin-nav">
+        <div class="anav-section">Main</div>
+        <div class="anav-item active" onclick="adminPage('dashboard')"><span class="ai">📊</span> Dashboard</div>
+        <div class="anav-item" onclick="adminPage('orders')"><span class="ai">📦</span> Orders</div>
+        <div class="anav-item" onclick="adminPage('products')"><span class="ai">🥭</span> Products</div>
+        <div class="anav-section">Management</div>
+        <div class="anav-item" onclick="adminPage('customers')"><span class="ai">👥</span> Customers</div>
+        <div class="anav-item" onclick="adminPage('reviews')"><span class="ai">⭐</span> Reviews</div>
+        <div class="anav-item" onclick="adminPage('payments')"><span class="ai">💳</span> Payments</div>
+      </div>
+      <div class="admin-user">
+        <div class="admin-user-info">
+          <div class="admin-av">A</div>
+          <div><div class="admin-uname">Admin</div><div class="admin-urole">Store Manager</div></div>
+        </div>
+        <button class="admin-logout" onclick="exitAdmin()">← Exit Admin Panel</button>
+      </div>
+    </div>
+    <!-- MAIN -->
+    <div class="admin-main">
+      <div class="admin-topbar">
+        <div class="admin-page-title" id="adminPageTitle">Dashboard</div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <span style="font-size:12px;color:rgba(255,255,255,.35)">🌿 MIXI Admin</span>
+        </div>
+      </div>
+      <div class="admin-content" id="adminContent"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN LOGIN MODAL -->
+<div class="modal" id="adminLoginModal">
+  <div class="modal-hd">
+    <span class="modal-title">🔐 Admin Access</span>
+    <button class="modal-x" onclick="closeModal('adminLoginModal')">✕</button>
+  </div>
+  <div class="modal-bd">
+    <p style="font-size:13px;color:var(--ts);margin-bottom:16px">Enter admin credentials to access the management panel.</p>
+    <div class="fg"><label class="fl">Admin Email</label><input class="fi" type="email" id="adminEmail" placeholder="admin@mixi.com"/></div>
+    <div class="fg"><label class="fl">Admin Password</label><input class="fi" type="password" id="adminPass" placeholder="••••••••"/></div>
+    <div id="adminErr" class="ferr" style="display:none"></div>
+    <button class="btn btn-p" onclick="doAdminLogin()">Access Admin Panel</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ══════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════ -->
+<script>
+// ═══════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════
+const ADMIN_EMAIL = 'admin@mixi.com';
+const ADMIN_PASS  = 'mixi2026';
+const BKASH_NUM   = '01712-345678';
+const NAGAD_NUM   = '01812-345678';
+
+let PRODUCTS = JSON.parse(localStorage.getItem('mixiProducts') || 'null') || [
+  {id:1,name:'Mango Powder',emoji:'🥭',price:280,badge:'Best Seller',bg:'linear-gradient(135deg,#FFF3E0,#FFE0B2)',desc:'Pure Alphonso mango, sun-dried and powdered. Rich in Vitamin C and natural sweetness.',info:'Mix 2 tablespoons with 200ml water, milk or yogurt. Ideal for smoothies, baking and baby food.',stock:48,sold:152,rating:4.8,reviews:[{user:'Raisa',txt:'Amazing taste!',stars:5},{user:'Farhan',txt:'Very fresh and natural.',stars:5}]},
+  {id:2,name:'Strawberry Blend',emoji:'🍓',price:320,badge:'New',bg:'linear-gradient(135deg,#FCE4EC,#F8BBD9)',desc:'Sweet and tangy strawberry powder packed with antioxidants and natural flavor.',info:'Mix 1-2 tablespoons with milk or yogurt. Great for smoothies and desserts.',stock:34,sold:87,rating:4.7,reviews:[{user:'Nusrat',txt:'Tastes like real strawberry!',stars:5}]},
+  {id:3,name:'Banana Smoothie Mix',emoji:'🍌',price:260,badge:'',bg:'linear-gradient(135deg,#FFFDE7,#FFF9C4)',desc:'Creamy natural banana powder — ideal for gym nutrition, baby food and breakfast shakes.',info:'Mix 2 tablespoons with 250ml milk. Perfect post-workout drink.',stock:62,sold:203,rating:4.9,reviews:[{user:'Kabir',txt:'My kids love it!',stars:5}]},
+  {id:4,name:'Green Guava Powder',emoji:'🍈',price:240,badge:'Popular',bg:'linear-gradient(135deg,#E8F5E9,#C8E6C9)',desc:'Fiber-rich guava powder with natural tartness. Great for digestion and immunity.',info:'Add to water, juice or smoothies. Rich in Vitamin C and dietary fiber.',stock:29,sold:95,rating:4.6,reviews:[]},
+  {id:5,name:'Orange Burst Powder',emoji:'🍊',price:290,badge:'',bg:'linear-gradient(135deg,#FBE9E7,#FFCCBC)',desc:'Vitamin C powerhouse. Pure orange goodness with a refreshing citrus kick.',info:'Mix with water for a refreshing drink. Great for immunity boost.',stock:41,sold:118,rating:4.7,reviews:[]},
+  {id:6,name:'Mixed Berry Blend',emoji:'🫐',price:380,badge:'Premium',bg:'linear-gradient(135deg,#EDE7F6,#D1C4E9)',desc:'A luscious blend of blueberry, raspberry and blackcurrant. Antioxidant powerhouse.',info:'Premium blend for smoothies, desserts and health drinks.',stock:22,sold:64,rating:4.8,reviews:[]},
+];
+
+let ORDERS = JSON.parse(localStorage.getItem('mixiOrders') || '[]');
+if (!ORDERS.length) {
+  ORDERS = [
+    {id:'#MX-2041',date:'10 May 2026',customer:'Raisa Akter',email:'raisa@gmail.com',phone:'01711-222333',address:'Road 5, Dhanmondi, Dhaka',items:'Mango Powder × 2, Strawberry Blend × 1',total:880,status:'delivered',payMethod:'bKash',txnId:'8GA1234ABC',confirmed:true,
+     tracking:[{label:'Order Placed',time:'10 May, 9:02 AM',done:true,active:false},{label:'Payment Confirmed',time:'10 May, 9:15 AM',done:true,active:false},{label:'Packed & Shipped',time:'10 May, 2:30 PM',done:true,active:false},{label:'Out for Delivery',time:'11 May, 10:00 AM',done:true,active:false},{label:'Delivered',time:'11 May, 1:45 PM',done:true,active:false}]},
+    {id:'#MX-2098',date:'15 May 2026',customer:'Farhan Islam',email:'farhan@gmail.com',phone:'01811-444555',address:'Nasirabad, Chittagong',items:'Banana Smoothie Mix × 3',total:780,status:'shipped',payMethod:'Nagad',txnId:'9BX4567DEF',confirmed:true,
+     tracking:[{label:'Order Placed',time:'15 May, 11:00 AM',done:true,active:false},{label:'Payment Confirmed',time:'15 May, 11:20 AM',done:true,active:false},{label:'Packed & Shipped',time:'15 May, 4:00 PM',done:true,active:false},{label:'Out for Delivery',time:'—',done:false,active:true},{label:'Delivered',time:'—',done:false,active:false}]},
+    {id:'#MX-2112',date:'17 May 2026',customer:'Nusrat Jahan',email:'nusrat@gmail.com',phone:'01911-666777',address:'Subhanighat, Sylhet',items:'Mixed Berry Blend × 1, Orange Burst × 2',total:960,status:'paid',payMethod:'bKash',txnId:'7CY8901GHI',confirmed:false,
+     tracking:[{label:'Order Placed',time:'17 May, 8:45 AM',done:true,active:false},{label:'Payment Confirmed',time:'Pending verification',done:false,active:true},{label:'Packed & Shipped',time:'—',done:false,active:false},{label:'Out for Delivery',time:'—',done:false,active:false},{label:'Delivered',time:'—',done:false,active:false}]},
+  ];
+  localStorage.setItem('mixiOrders', JSON.stringify(ORDERS));
+}
+
+let CUSTOMERS = [
+  {name:'Raisa Akter',email:'raisa@gmail.com',phone:'01711-222333',orders:3,spent:2280,joined:'Jan 2026'},
+  {name:'Farhan Islam',email:'farhan@gmail.com',phone:'01811-444555',orders:2,spent:1340,joined:'Feb 2026'},
+  {name:'Nusrat Jahan',email:'nusrat@gmail.com',phone:'01911-666777',orders:1,spent:960,joined:'Mar 2026'},
+];
+
+let cart = {}, wishlist = new Set(), currentUser = null, selPayMeth = 'bkash';
+let drawerOpen = '';
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+window.addEventListener('DOMContentLoaded', () => {
+  loadUser();
+  renderProducts();
+  renderCart();
+  renderWishlist();
+  scrollReveal();
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', scrollY > 40);
+  });
+});
+
+// ═══════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════
+function scrollTo(id){ document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),3200); }
+function scrollReveal(){
+  const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)'}})},{threshold:.1});
+  document.querySelectorAll('.pc,.wcard,.tc,.hstep').forEach(el=>{el.style.cssText+='opacity:0;transform:translateY(28px);transition:opacity .5s ease,transform .5s ease';obs.observe(el)});
+}
+function openModal(id){ closeDrawers(); document.getElementById(id).classList.add('show'); document.getElementById('overlay').classList.add('show'); }
+function closeModal(id){ document.getElementById(id).classList.remove('show'); document.getElementById('overlay').classList.remove('show'); }
+function closeAll(){ closeDrawers(); ['authModal','payModal','prodModal','adminLoginModal'].forEach(closeModal); }
+function toggleMob(){
+  const l=document.querySelector('.nav-links');
+  l.style.display=(l.style.display==='flex')?'none':'flex';
+  if(l.style.display==='flex') l.style.cssText='display:flex;flex-direction:column;position:fixed;top:64px;left:0;right:0;background:rgba(253,250,244,.98);padding:20px;gap:18px;z-index:190;border-bottom:1px solid rgba(15,92,50,.1);backdrop-filter:blur(12px)';
+}
+
+// ═══════════════════════════════════════════
+// DRAWERS
+// ═══════════════════════════════════════════
+function openCart(){ closeAll(); document.getElementById('cartDraw').classList.add('open'); document.getElementById('overlay').classList.add('show'); drawerOpen='cart'; }
+function openWishlist(){ closeAll(); document.getElementById('wishDraw').classList.add('open'); document.getElementById('overlay').classList.add('show'); drawerOpen='wish'; }
+function openProfile(){ closeAll(); document.getElementById('profDraw').classList.add('open'); document.getElementById('overlay').classList.add('show'); drawerOpen='prof'; }
+function closeDrawers(){ ['cartDraw','wishDraw','profDraw'].forEach(id=>document.getElementById(id).classList.remove('open')); document.getElementById('overlay').classList.remove('show'); drawerOpen=''; }
+
+// ═══════════════════════════════════════════
+// PRODUCTS
+// ═══════════════════════════════════════════
+function renderProducts(){
+  document.getElementById('prodGrid').innerHTML = PRODUCTS.map(p=>`
+    <div class="pc">
+      <div class="pimg" style="background:${p.bg}">
+        ${p.emoji}
+        ${p.badge?`<span class="pbadge">${p.badge}</span>`:''}
+        <button class="wbtn ${wishlist.has(p.id)?'wishlisted':''}" onclick="toggleWish(${p.id})">${wishlist.has(p.id)?'❤️':'🤍'}</button>
+      </div>
+      <div class="pb">
+        <div class="pname">${p.name}</div>
+        <div class="pdesc">${p.desc}</div>
+        <div style="margin-bottom:12px">
+          <div style="display:flex;gap:2px;font-size:12px;color:var(--or)">${'★'.repeat(Math.floor(p.rating))}${'☆'.repeat(5-Math.floor(p.rating))}</div>
+          <div class="prating">${p.rating} · ${p.reviews.length} reviews · ${p.sold} sold</div>
+        </div>
+        <div class="pf">
+          <div><div class="pprice">৳ ${p.price}</div></div>
+          <div style="display:flex;gap:8px">
+            <button onclick="openProdDetail(${p.id})" style="padding:9px 14px;border-radius:100px;border:1px solid var(--gd);background:none;color:var(--gd);font-size:12px;cursor:pointer">Info</button>
+            <button class="addbtn" onclick="addToCart(${p.id})">Add +</button>
+          </div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function openProdDetail(id){
+  const p = PRODUCTS.find(x=>x.id===id);
+  document.getElementById('prodModalTitle').textContent = p.name;
+  document.getElementById('prodModalBody').innerHTML = `
+    <div style="font-size:56px;text-align:center;background:${p.bg};border-radius:14px;padding:28px;margin-bottom:20px">${p.emoji}</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:var(--gd)">${p.name}</div>
+      <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:var(--or)">৳ ${p.price}</div>
+    </div>
+    <div style="display:flex;gap:4px;font-size:14px;color:var(--or);margin-bottom:6px">${'★'.repeat(Math.floor(p.rating))}${'☆'.repeat(5-Math.floor(p.rating))}<span style="font-size:13px;color:var(--ts);margin-left:6px">${p.rating} · ${p.reviews.length} reviews</span></div>
+    <p style="font-size:14px;color:var(--ts);line-height:1.6;margin-bottom:12px">${p.desc}</p>
+    <div style="background:rgba(15,92,50,.07);border-radius:10px;padding:14px;margin-bottom:16px">
+      <div style="font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--gm);margin-bottom:6px">How to Use</div>
+      <p style="font-size:13px;color:var(--ts);line-height:1.6">${p.info}</p>
+    </div>
+    <div style="display:flex;gap:16px;margin-bottom:16px">
+      <div style="background:rgba(15,92,50,.07);border-radius:10px;padding:12px;flex:1;text-align:center"><div style="font-size:20px;font-weight:700;color:var(--gd)">${p.stock}</div><div style="font-size:11px;color:var(--ts)">In Stock</div></div>
+      <div style="background:rgba(255,140,0,.08);border-radius:10px;padding:12px;flex:1;text-align:center"><div style="font-size:20px;font-weight:700;color:var(--or)">${p.sold}</div><div style="font-size:11px;color:var(--ts)">Sold</div></div>
+    </div>
+    ${p.reviews.length?`<div style="font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--ts);margin-bottom:10px">Customer Reviews</div>${p.reviews.map(r=>`<div style="background:var(--cr);border-radius:10px;padding:12px;margin-bottom:8px"><div style="font-size:12px;font-weight:600;margin-bottom:4px">${r.user} · ${'★'.repeat(r.stars)}</div><div style="font-size:13px;color:var(--ts)">${r.txt}</div></div>`).join('')}`:''}
+    <button class="btn btn-p" onclick="addToCart(${p.id});closeModal('prodModal')" style="margin-top:8px">Add to Cart</button>`;
+  openModal('prodModal');
+}
+
+// ═══════════════════════════════════════════
+// CART
+// ═══════════════════════════════════════════
+function addToCart(id){
+  cart[id]=(cart[id]||0)+1;
+  const p=PRODUCTS.find(x=>x.id===id);
+  renderCart(); toast(`✓ ${p.name} added to cart!`);
+}
+function changeQty(id,d){ cart[id]=(cart[id]||0)+d; if(cart[id]<=0)delete cart[id]; renderCart(); }
+function removeFromCart(id){ delete cart[id]; renderCart(); }
+function renderCart(){
+  const ids=Object.keys(cart);
+  const count=ids.reduce((s,id)=>s+cart[id],0);
+  const total=ids.reduce((s,id)=>s+PRODUCTS.find(p=>p.id==id).price*cart[id],0);
+  const bd=document.getElementById('cartBadge')||document.getElementById('cBadge');
+  const cBadge=document.getElementById('cBadge');
+  if(cBadge){ cBadge.textContent=count; cBadge.style.display=count>0?'flex':'none'; }
+  const body=document.getElementById('cartBody');
+  const foot=document.getElementById('cartFoot');
+  if(!ids.length){
+    body.innerHTML=`<div class="empty-state"><div class="empty-icon">🛒</div><p>Your cart is empty!</p><p style="font-size:12px;color:var(--ts);margin-top:6px">Add some natural goodness.</p></div>`;
+    foot.style.display='none';
+  } else {
+    body.innerHTML=ids.map(id=>{const p=PRODUCTS.find(x=>x.id==id);return`<div class="ci"><div class="ci-img">${p.emoji}</div><div class="ci-info"><div class="ci-name">${p.name}</div><div class="ci-price">৳ ${p.price*cart[id]}</div><div class="qty-row"><button class="qb" onclick="changeQty(${id},-1)">−</button><span class="qn">${cart[id]}</span><button class="qb" onclick="changeQty(${id},1)">+</button></div></div><button class="ci-del" onclick="removeFromCart(${id})">🗑</button></div>`;}).join('');
+    foot.style.display='block';
+    document.getElementById('cartTotal').textContent=`৳ ${total}`;
+  }
+}
+
+// ═══════════════════════════════════════════
+// WISHLIST
+// ═══════════════════════════════════════════
+function toggleWish(id){
+  if(wishlist.has(id)){ wishlist.delete(id); toast('Removed from saved items.'); }
+  else { wishlist.add(id); toast(`💚 ${PRODUCTS.find(p=>p.id===id).name} saved for later!`); }
+  renderProducts(); renderWishlist();
+}
+function renderWishlist(){
+  const wBadge=document.getElementById('wBadge');
+  if(wBadge){ wBadge.textContent=wishlist.size; wBadge.style.display=wishlist.size>0?'flex':'none'; }
+  const body=document.getElementById('wishBody');
+  if(!wishlist.size){
+    body.innerHTML=`<div class="empty-state"><div class="empty-icon">🤍</div><p>Nothing saved yet!</p><p style="font-size:12px;color:var(--ts);margin-top:6px">Tap 🤍 on any product to save.</p></div>`;
+  } else {
+    body.innerHTML=[...wishlist].map(id=>{const p=PRODUCTS.find(x=>x.id==id);return`<div class="ci"><div class="ci-img">${p.emoji}</div><div class="ci-info"><div class="ci-name">${p.name}</div><div class="ci-price">৳ ${p.price}</div></div><div style="display:flex;flex-direction:column;gap:7px"><button class="addbtn" style="font-size:11px;padding:7px 12px" onclick="addToCart(${id});toggleWish(${id})">Add to Cart</button><button class="ci-del" onclick="toggleWish(${id})" style="font-size:12px">Remove</button></div></div>`;}).join('');
+  }
+}
+
+// ═══════════════════════════════════════════
+// PAYMENT
+// ═══════════════════════════════════════════
+function openPayment(){
+  if(!currentUser){ closeDrawers(); openModal('authModal'); toast('Please sign in to checkout!'); return; }
+  const total=Object.keys(cart).reduce((s,id)=>s+PRODUCTS.find(p=>p.id==id).price*cart[id],0);
+  document.getElementById('payAmount').textContent=`৳ ${total}`;
+  document.getElementById('codAmount').textContent=`৳ ${total}`;
+  document.getElementById('payAddr').value=currentUser.address||'';
+  document.getElementById('payPhone').value=currentUser.phone||'';
+  document.getElementById('payErr').style.display='none';
+  closeDrawers();
+  openModal('payModal');
+}
+function selPayMethod(el,meth){
+  selPayMeth=meth;
+  document.querySelectorAll('.pay-opt').forEach(e=>e.classList.remove('selected'));
+  el.classList.add('selected');
+  const isOnline=(meth==='bkash'||meth==='nagad');
+  document.getElementById('payOnlineSection').style.display=isOnline?'block':'none';
+  document.getElementById('payCodSection').style.display=meth==='cod'?'block':'none';
+  if(meth==='bkash'){ document.getElementById('payMethodLabel').textContent='Send money via bKash to:'; document.getElementById('payNumber').textContent=BKASH_NUM; }
+  if(meth==='nagad'){ document.getElementById('payMethodLabel').textContent='Send money via Nagad to:'; document.getElementById('payNumber').textContent=NAGAD_NUM; }
+}
+function copyNumber(){ navigator.clipboard.writeText(selPayMeth==='bkash'?BKASH_NUM:NAGAD_NUM).then(()=>toast('📋 Number copied!')); }
+function submitOrder(){
+  const addr=document.getElementById('payAddr').value.trim();
+  const phone=document.getElementById('payPhone').value.trim();
+  const err=document.getElementById('payErr');
+  if(!addr||!phone){ err.style.display='block';err.textContent='Please fill address and phone.';return; }
+  if(selPayMeth!=='cod'){
+    const txn=document.getElementById('txnId').value.trim();
+    if(!txn){ err.style.display='block';err.textContent='Please enter your Transaction ID.';return; }
+  }
+  err.style.display='none';
+  const items=Object.keys(cart).map(id=>`${PRODUCTS.find(p=>p.id==id).name} × ${cart[id]}`).join(', ');
+  const total=Object.keys(cart).reduce((s,id)=>s+PRODUCTS.find(p=>p.id==id).price*cart[id],0);
+  const orderId=`#MX-${2200+ORDERS.length+1}`;
+  const newOrder={
+    id:orderId, date:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}),
+    customer:currentUser.name, email:currentUser.email, phone, address:addr,
+    items, total, status:selPayMeth==='cod'?'pending':'paid',
+    payMethod:selPayMeth==='cod'?'COD':selPayMeth==='bkash'?'bKash':'Nagad',
+    txnId:selPayMeth==='cod'?'—':document.getElementById('txnId').value.trim(),
+    confirmed:selPayMeth==='cod',
+    tracking:[
+      {label:'Order Placed',time:new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'}),done:true,active:false},
+      {label:'Payment Confirmed',time:selPayMeth==='cod'?'On delivery':'Pending verification',done:selPayMeth==='cod',active:selPayMeth!=='cod'},
+      {label:'Packed & Shipped',time:'—',done:false,active:false},
+      {label:'Out for Delivery',time:'—',done:false,active:false},
+      {label:'Delivered',time:'—',done:false,active:false},
+    ]
+  };
+  ORDERS.unshift(newOrder);
+  localStorage.setItem('mixiOrders',JSON.stringify(ORDERS));
+  cart={};
+  renderCart();
+  closeModal('payModal');
+  toast(`🎉 Order placed! ${orderId} — We'll confirm within 1 hour.`);
+}
+
+// ═══════════════════════════════════════════
+// AUTH
+// ═══════════════════════════════════════════
+function loadUser(){ const s=localStorage.getItem('mixiUser'); if(s){currentUser=JSON.parse(s);updateNavUser();} }
+function saveUser(){ localStorage.setItem('mixiUser',JSON.stringify(currentUser)); }
+function doLogin(){
+  const email=document.getElementById('lEmail').value.trim();
+  const pass=document.getElementById('lPass').value;
+  const err=document.getElementById('lErr');
+  if(!email||!pass){err.style.display='block';err.textContent='Fill all fields.';return;}
+  if(!email.includes('@')){err.style.display='block';err.textContent='Enter valid email.';return;}
+  err.style.display='none';
+  currentUser={name:email.split('@')[0].replace(/\./g,' ').replace(/\b\w/g,c=>c.toUpperCase()),email,phone:'',address:'',avatar:''};
+  saveUser(); closeModal('authModal'); updateNavUser(); toast(`Welcome back to MIXI! 🌿`);
+}
+function doReg(){
+  const name=document.getElementById('rName').value.trim();
+  const email=document.getElementById('rEmail').value.trim();
+  const pass=document.getElementById('rPass').value;
+  const err=document.getElementById('rErr');
+  if(!name||!email||!pass){err.style.display='block';err.textContent='Fill all fields.';return;}
+  if(!email.includes('@')){err.style.display='block';err.textContent='Enter valid email.';return;}
+  if(pass.length<6){err.style.display='block';err.textContent='Password min 6 characters.';return;}
+  err.style.display='none';
+  currentUser={name,email,phone:'',address:'',avatar:''};
+  saveUser(); closeModal('authModal'); updateNavUser(); toast(`Welcome to MIXI, ${name}! 🌿`);
+}
+function googleLogin(){
+  const names=['Rahim Ahmed','Nusrat Jahan','Farhan Islam','Raisa Akter','Kabir Hossain'];
+  const name=names[Math.floor(Math.random()*names.length)];
+  currentUser={name,email:name.toLowerCase().replace(' ','.')+'@gmail.com',phone:'',address:'',avatar:''};
+  saveUser(); closeModal('authModal'); updateNavUser(); toast(`Signed in with Google! Welcome ${name} 🌿`);
+}
+function logOut(){
+  currentUser=null; localStorage.removeItem('mixiUser'); closeDrawers();
+  document.getElementById('navAuth').innerHTML=`<button class="nav-sb" onclick="openModal('authModal')">Sign In</button>`;
+  toast('Signed out. See you soon! 👋');
+}
+function updateNavUser(){
+  const initials=currentUser.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  const avHTML=currentUser.avatar?`<img src="${currentUser.avatar}" alt="av"/>`:`${initials}`;
+  document.getElementById('navAuth').innerHTML=`<div class="nav-av" onclick="openProfile()" title="My Account">${avHTML}</div>`;
+  document.getElementById('pName').textContent=currentUser.name;
+  document.getElementById('pEmail').textContent=currentUser.email;
+  document.getElementById('eName').value=currentUser.name;
+  document.getElementById('eEmail').value=currentUser.email;
+  document.getElementById('ePhone').value=currentUser.phone||'';
+  document.getElementById('eAddr').value=currentUser.address||'';
+  const bigAv=document.getElementById('bigAv');
+  bigAv.innerHTML=currentUser.avatar?`<img src="${currentUser.avatar}" alt="av"/>`:`${initials}`;
+}
+function uploadAv(e){
+  const file=e.target.files[0]; if(!file)return;
+  const r=new FileReader(); r.onload=ev=>{currentUser.avatar=ev.target.result;saveUser();updateNavUser();toast('Profile photo updated! ✓');}; r.readAsDataURL(file);
+}
+function saveProfile(){
+  if(!currentUser)return;
+  currentUser.name=document.getElementById('eName').value.trim()||currentUser.name;
+  currentUser.phone=document.getElementById('ePhone').value.trim();
+  currentUser.address=document.getElementById('eAddr').value.trim();
+  saveUser(); updateNavUser(); toast('Profile saved! ✓');
+}
+function switchAuth(m){
+  document.getElementById('loginForm').style.display=m==='login'?'block':'none';
+  document.getElementById('regForm').style.display=m==='reg'?'block':'none';
+  document.getElementById('authTitle').textContent=m==='login'?'Welcome Back':'Create Account';
+}
+
+// ═══════════════════════════════════════════
+// PROFILE TABS
+// ═══════════════════════════════════════════
+function switchPTab(tab){
+  ['profile','orders','tracking'].forEach(t=>{document.getElementById(`ptab-${t}`).style.display=t===tab?'block':'none';});
+  document.querySelectorAll('.ptab').forEach((el,i)=>{el.classList.toggle('active',['profile','orders','tracking'][i]===tab);});
+  if(tab==='orders') renderOrders();
+}
+function renderOrders(){
+  const myOrders=ORDERS.filter(o=>o.email===currentUser?.email);
+  const el=document.getElementById('ordersList');
+  if(!myOrders.length){el.innerHTML=`<div class="empty-state"><div class="empty-icon">📦</div><p>No orders yet!</p></div>`;return;}
+  el.innerHTML=myOrders.map(o=>`
+    <div class="oc">
+      <div class="oc-top"><div><div class="oc-id">${o.id}</div><div class="oc-date">${o.date}</div></div><span class="os os-${o.status}">${o.status.charAt(0).toUpperCase()+o.status.slice(1)}</span></div>
+      <div class="oc-items">${o.items}</div>
+      <div class="oc-foot"><div class="oc-total">৳ ${o.total}</div><button class="track-btn" onclick="showTracking('${o.id}')">Track →</button></div>
+    </div>`).join('');
+}
+function showTracking(oid){
+  const o=ORDERS.find(x=>x.id===oid); if(!o)return;
+  switchPTab('tracking');
+  document.getElementById('trackContent').innerHTML=`
+    <div style="margin-bottom:14px">
+      <div style="font-weight:700;color:var(--gd)">${o.id}</div>
+      <div style="font-size:12px;color:var(--ts);margin-top:2px">${o.items}</div>
+      <span class="os os-${o.status}" style="margin-top:8px;display:inline-flex">${o.status.charAt(0).toUpperCase()+o.status.slice(1)}</span>
+    </div>
+    <div class="tsteps">${o.tracking.map((s,i,arr)=>`
+      <div class="tstep">
+        <div class="tdw"><div class="tdot ${s.done?'done':''} ${s.active?'active':''}"></div>${i<arr.length-1?`<div class="tline ${s.done?'done':''}"></div>`:''}</div>
+        <div class="tinfo"><div class="tlabel" style="color:${s.active?'var(--or)':s.done?'var(--gd)':'#bbb'}">${s.label}</div><div class="ttime">${s.time}</div></div>
+      </div>`).join('')}
+    </div>`;
+}
+
+// ═══════════════════════════════════════════
+// ADMIN
+// ═══════════════════════════════════════════
+function openAdmin(){ closeAll(); openModal('adminLoginModal'); }
+function doAdminLogin(){
+  const email=document.getElementById('adminEmail').value.trim();
+  const pass=document.getElementById('adminPass').value;
+  const err=document.getElementById('adminErr');
+  if(email!==ADMIN_EMAIL||pass!==ADMIN_PASS){err.style.display='block';err.textContent='Invalid credentials.';return;}
+  err.style.display='none';
+  closeModal('adminLoginModal');
+  document.getElementById('mainSite').style.display='none';
+  document.getElementById('navbar').style.display='none';
+  document.getElementById('adminPanel').style.display='block';
+  adminPage('dashboard');
+}
+function exitAdmin(){
+  document.getElementById('adminPanel').style.display='none';
+  document.getElementById('mainSite').style.display='block';
+  document.getElementById('navbar').style.display='flex';
+}
+function adminPage(page){
+  document.querySelectorAll('.anav-item').forEach(el=>el.classList.remove('active'));
+  const items=['dashboard','orders','products','customers','reviews','payments'];
+  const idx=items.indexOf(page);
+  document.querySelectorAll('.anav-item')[idx]?.classList.add('active');
+  const titles={dashboard:'📊 Dashboard',orders:'📦 Orders',products:'🥭 Products',customers:'👥 Customers',reviews:'⭐ Reviews',payments:'💳 Payments'};
+  document.getElementById('adminPageTitle').textContent=titles[page]||page;
+  const fn={dashboard:renderAdminDash,orders:renderAdminOrders,products:renderAdminProducts,customers:renderAdminCustomers,reviews:renderAdminReviews,payments:renderAdminPayments};
+  fn[page]?.();
+}
+
+function renderAdminDash(){
+  const totalRev=ORDERS.reduce((s,o)=>s+o.total,0);
+  const pending=ORDERS.filter(o=>o.status==='paid'&&!o.confirmed).length;
+  document.getElementById('adminContent').innerHTML=`
+    <div class="stat-cards">
+      <div class="stat-card"><div class="sc-icon">💰</div><div class="sc-num">৳${totalRev.toLocaleString()}</div><div class="sc-label">Total Revenue</div><div class="sc-trend sc-up">↑ 12% this month</div></div>
+      <div class="stat-card"><div class="sc-icon">📦</div><div class="sc-num">${ORDERS.length}</div><div class="sc-label">Total Orders</div><div class="sc-trend sc-up">↑ 8 new this week</div></div>
+      <div class="stat-card"><div class="sc-icon">👥</div><div class="sc-num">${CUSTOMERS.length}</div><div class="sc-label">Customers</div><div class="sc-trend sc-up">↑ 3 new</div></div>
+      <div class="stat-card"><div class="sc-icon">⚠️</div><div class="sc-num">${pending}</div><div class="sc-label">Pending Verification</div><div class="sc-trend ${pending>0?'sc-down':'sc-up'}">${pending>0?'Needs attention':'All clear'}</div></div>
+    </div>
+    <div class="chart-grid">
+      <div class="chart-box"><h3>Sales This Week</h3>
+        <div class="bar-chart">
+          ${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((d,i)=>{const h=[40,65,50,80,60,90,70][i];return`<div class="bar-item"><div class="bar" style="height:${h}px"></div><div class="bar-label">${d}</div></div>`;}).join('')}
+        </div>
+      </div>
+      <div class="chart-box"><h3>Top Products</h3>
+        <div class="donut-wrap">
+          <svg width="90" height="90" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="15" fill="none" stroke="#1a7a42" stroke-width="4" stroke-dasharray="60 40" stroke-dashoffset="0"/>
+            <circle cx="18" cy="18" r="15" fill="none" stroke="#39FF6A" stroke-width="4" stroke-dasharray="20 80" stroke-dashoffset="-60"/>
+            <circle cx="18" cy="18" r="15" fill="none" stroke="#FF8C00" stroke-width="4" stroke-dasharray="15 85" stroke-dashoffset="-80"/>
+            <circle cx="18" cy="18" r="15" fill="none" stroke="#FFE500" stroke-width="4" stroke-dasharray="5 95" stroke-dashoffset="-95"/>
+          </svg>
+          <div class="donut-legend">
+            ${PRODUCTS.slice(0,4).map((p,i)=>`<div class="dl-item"><div class="dl-dot" style="background:${['#1a7a42','#39FF6A','#FF8C00','#FFE500'][i]}"></div>${p.name} (${p.sold})</div>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="admin-table-wrap">
+      <div class="admin-table-header"><h3>Recent Orders</h3></div>
+      <table><thead><tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Payment</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody>${ORDERS.slice(0,5).map(o=>`
+        <tr><td class="td-name">${o.id}</td><td>${o.customer}</td><td style="max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${o.items}</td><td>৳${o.total}</td><td>${o.payMethod}</td>
+        <td><span class="admin-status-badge ab-${o.status}">${o.status}</span></td>
+        <td>${!o.confirmed&&o.status==='paid'?`<button class="admin-btn admin-btn-g" style="font-size:11px;padding:5px 12px" onclick="confirmOrder('${o.id}')">Confirm</button>`:'—'}</td></tr>`).join('')}
+      </tbody></table>
+    </div>`;
+}
+
+function renderAdminOrders(){
+  document.getElementById('adminContent').innerHTML=`
+    <div class="admin-table-wrap">
+      <div class="admin-table-header"><h3>All Orders</h3><input class="admin-search" placeholder="🔍 Search orders..." oninput="filterOrders(this.value)"/></div>
+      <table id="ordersTable"><thead><tr><th>Order ID</th><th>Date</th><th>Customer</th><th>Phone</th><th>Address</th><th>Items</th><th>Total</th><th>Payment</th><th>TXN ID</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody id="ordersTbody">${renderOrderRows(ORDERS)}</tbody></table>
+    </div>`;
+}
+function renderOrderRows(orders){
+  return orders.map(o=>`
+    <tr>
+      <td class="td-name">${o.id}</td><td>${o.date}</td><td>${o.customer}</td>
+      <td>${o.phone}</td><td style="max-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${o.address}</td>
+      <td style="max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${o.items}</td>
+      <td>৳${o.total}</td><td>${o.payMethod}</td>
+      <td style="font-family:monospace;font-size:12px">${o.txnId}</td>
+      <td><span class="admin-status-badge ab-${o.status}">${o.status}</span></td>
+      <td>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          ${!o.confirmed&&o.status==='paid'?`<button class="admin-btn admin-btn-g" style="font-size:11px;padding:5px 10px" onclick="confirmOrder('${o.id}')">✓ Confirm</button>`:''}
+          <select class="admin-fi admin-select" style="padding:4px 8px;font-size:11px;border-radius:8px" onchange="updateStatus('${o.id}',this.value)">
+            ${['pending','paid','confirmed','shipped','delivered','cancelled'].map(s=>`<option value="${s}" ${o.status===s?'selected':''}>${s.charAt(0).toUpperCase()+s.slice(1)}</option>`).join('')}
+          </select>
+        </div>
+      </td>
+    </tr>`).join('');
+}
+function filterOrders(q){
+  const filtered=ORDERS.filter(o=>o.id.toLowerCase().includes(q.toLowerCase())||o.customer.toLowerCase().includes(q.toLowerCase())||o.phone.includes(q));
+  document.getElementById('ordersTbody').innerHTML=renderOrderRows(filtered);
+}
+function confirmOrder(oid){
+  const o=ORDERS.find(x=>x.id===oid); if(!o)return;
+  o.confirmed=true; o.status='confirmed';
+  o.tracking[1]={...o.tracking[1],done:true,active:false,time:new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'})};
+  o.tracking[2]={...o.tracking[2],active:true};
+  localStorage.setItem('mixiOrders',JSON.stringify(ORDERS));
+  toast(`✓ Order ${oid} confirmed!`); renderAdminOrders();
+}
+function updateStatus(oid,status){
+  const o=ORDERS.find(x=>x.id===oid); if(!o)return;
+  o.status=status;
+  if(status==='shipped'){ o.tracking[2]={...o.tracking[2],done:true,active:false}; o.tracking[3]={...o.tracking[3],done:false,active:true}; }
+  if(status==='delivered'){ o.tracking.forEach(t=>t.done=true); o.tracking.forEach(t=>t.active=false); }
+  localStorage.setItem('mixiOrders',JSON.stringify(ORDERS));
+  toast(`Order ${oid} → ${status}`);
+}
+
+function renderAdminProducts(){
+  document.getElementById('adminContent').innerHTML=`
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px">
+      <div class="admin-table-wrap" style="margin-bottom:0">
+        <div class="admin-table-header"><h3>All Products</h3></div>
+        <table><thead><tr><th>Product</th><th>Price</th><th>Stock</th><th>Sold</th><th>Rating</th><th>Actions</th></tr></thead>
+        <tbody>${PRODUCTS.map(p=>`
+          <tr>
+            <td><div style="display:flex;align-items:center;gap:10px"><div class="td-img">${p.emoji}</div><div class="td-name">${p.name}</div></div></td>
+            <td>৳${p.price}</td><td>${p.stock}</td><td>${p.sold}</td>
+            <td>${p.rating}★</td>
+            <td><div style="display:flex;gap:6px">
+              <button class="admin-btn admin-btn-b" style="font-size:11px;padding:5px 10px" onclick="editProduct(${p.id})">Edit</button>
+              <button class="admin-btn admin-btn-r" style="font-size:11px;padding:5px 10px" onclick="deleteProduct(${p.id})">Del</button>
+            </div></td>
+          </tr>`).join('')}
+        </tbody></table>
+      </div>
+      <div class="admin-table-wrap" style="margin-bottom:0;padding:20px">
+        <h3 style="color:#fff;margin-bottom:16px" id="prodFormTitle">➕ Add New Product</h3>
+        <div class="admin-fg"><label class="admin-fi-label">Product Name</label><input class="admin-fi" type="text" id="pf-name" placeholder="e.g. Mango Powder"/></div>
+        <div class="admin-form-grid">
+          <div class="admin-fg"><label class="admin-fi-label">Price (৳)</label><input class="admin-fi" type="number" id="pf-price" placeholder="e.g. 280"/></div>
+          <div class="admin-fg"><label class="admin-fi-label">Stock Qty</label><input class="admin-fi" type="number" id="pf-stock" placeholder="e.g. 50"/></div>
+        </div>
+        <div class="admin-fg"><label class="admin-fi-label">Emoji / Icon</label><input class="admin-fi" type="text" id="pf-emoji" placeholder="e.g. 🥭"/></div>
+        <div class="admin-fg"><label class="admin-fi-label">Badge (optional)</label><input class="admin-fi" type="text" id="pf-badge" placeholder="e.g. New, Best Seller"/></div>
+        <div class="admin-fg"><label class="admin-fi-label">Short Description</label><textarea class="admin-fi" id="pf-desc" rows="2" placeholder="Short product description..."></textarea></div>
+        <div class="admin-fg"><label class="admin-fi-label">How to Use / Info</label><textarea class="admin-fi" id="pf-info" rows="2" placeholder="Usage instructions..."></textarea></div>
+        <div style="display:flex;gap:10px;margin-top:4px">
+          <button class="admin-btn admin-btn-g" onclick="saveProduct()">Save Product</button>
+          <button class="admin-btn" onclick="clearProdForm()" style="background:rgba(255,255,255,.07);color:rgba(255,255,255,.6)">Clear</button>
+        </div>
+        <input type="hidden" id="pf-editId" value=""/>
+      </div>
+    </div>`;
+}
+function editProduct(id){
+  const p=PRODUCTS.find(x=>x.id===id); if(!p)return;
+  document.getElementById('pf-editId').value=id;
+  document.getElementById('pf-name').value=p.name;
+  document.getElementById('pf-price').value=p.price;
+  document.getElementById('pf-stock').value=p.stock;
+  document.getElementById('pf-emoji').value=p.emoji;
+  document.getElementById('pf-badge').value=p.badge||'';
+  document.getElementById('pf-desc').value=p.desc;
+  document.getElementById('pf-info').value=p.info;
+  document.getElementById('prodFormTitle').textContent=`✏️ Edit: ${p.name}`;
+}
+function saveProduct(){
+  const editId=document.getElementById('pf-editId').value;
+  const name=document.getElementById('pf-name').value.trim();
+  const price=parseInt(document.getElementById('pf-price').value)||0;
+  const stock=parseInt(document.getElementById('pf-stock').value)||0;
+  const emoji=document.getElementById('pf-emoji').value.trim()||'🌿';
+  const badge=document.getElementById('pf-badge').value.trim();
+  const desc=document.getElementById('pf-desc').value.trim();
+  const info=document.getElementById('pf-info').value.trim();
+  if(!name||!price){toast('❌ Name and price required.');return;}
+  const colors=['linear-gradient(135deg,#FFF3E0,#FFE0B2)','linear-gradient(135deg,#FCE4EC,#F8BBD9)','linear-gradient(135deg,#E8F5E9,#C8E6C9)','linear-gradient(135deg,#EDE7F6,#D1C4E9)'];
+  if(editId){
+    const idx=PRODUCTS.findIndex(x=>x.id==editId);
+    PRODUCTS[idx]={...PRODUCTS[idx],name,price,stock,emoji,badge,desc,info};
+    toast(`✓ ${name} updated!`);
+  } else {
+    PRODUCTS.push({id:Date.now(),name,price,stock,sold:0,emoji,badge,desc,info,bg:colors[PRODUCTS.length%4],rating:5.0,reviews:[]});
+    toast(`✓ ${name} added!`);
+  }
+  localStorage.setItem('mixiProducts',JSON.stringify(PRODUCTS));
+  clearProdForm(); renderAdminProducts(); renderProducts();
+}
+function deleteProduct(id){
+  if(!confirm('Delete this product?'))return;
+  PRODUCTS=PRODUCTS.filter(x=>x.id!==id);
+  localStorage.setItem('mixiProducts',JSON.stringify(PRODUCTS));
+  toast('Product deleted.'); renderAdminProducts(); renderProducts();
+}
+function clearProdForm(){
+  ['pf-name','pf-price','pf-stock','pf-emoji','pf-badge','pf-desc','pf-info','pf-editId'].forEach(id=>{ const el=document.getElementById(id); if(el)el.value=''; });
+  document.getElementById('prodFormTitle').textContent='➕ Add New Product';
+}
+
+function renderAdminCustomers(){
+  document.getElementById('adminContent').innerHTML=`
+    <div class="admin-table-wrap">
+      <div class="admin-table-header"><h3>All Customers</h3></div>
+      <table><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Orders</th><th>Total Spent</th><th>Joined</th></tr></thead>
+      <tbody>${CUSTOMERS.map(c=>`
+        <tr><td class="td-name">${c.name}</td><td>${c.email}</td><td>${c.phone}</td><td>${c.orders}</td><td>৳${c.spent.toLocaleString()}</td><td>${c.joined}</td></tr>`).join('')}
+      </tbody></table>
+    </div>`;
+}
+
+function renderAdminReviews(){
+  const allReviews=PRODUCTS.flatMap(p=>p.reviews.map(r=>({...r,product:p.name,emoji:p.emoji})));
+  document.getElementById('adminContent').innerHTML=`
+    <div class="admin-table-wrap">
+      <div class="admin-table-header"><h3>Customer Reviews</h3></div>
+      <table><thead><tr><th>Product</th><th>Customer</th><th>Rating</th><th>Review</th></tr></thead>
+      <tbody>${allReviews.length?allReviews.map(r=>`
+        <tr><td><div style="display:flex;align-items:center;gap:8px"><span>${r.emoji}</span><span class="td-name">${r.product}</span></div></td>
+        <td>${r.user}</td><td style="color:var(--or)">${'★'.repeat(r.stars)}</td><td>${r.txt}</td></tr>`).join(''):`<tr><td colspan="4" style="text-align:center;color:rgba(255,255,255,.3);padding:32px">No reviews yet.</td></tr>`}
+      </tbody></table>
+    </div>`;
+}
+
+function renderAdminPayments(){
+  document.getElementById('adminContent').innerHTML=`
+    <div class="stat-cards" style="grid-template-columns:repeat(3,1fr);margin-bottom:24px">
+      <div class="stat-card"><div class="sc-icon">📱</div><div class="sc-num">${ORDERS.filter(o=>o.payMethod==='bKash').length}</div><div class="sc-label">bKash Orders</div></div>
+      <div class="stat-card"><div class="sc-icon">💳</div><div class="sc-num">${ORDERS.filter(o=>o.payMethod==='Nagad').length}</div><div class="sc-label">Nagad Orders</div></div>
+      <div class="stat-card"><div class="sc-icon">💵</div><div class="sc-num">${ORDERS.filter(o=>o.payMethod==='COD').length}</div><div class="sc-label">COD Orders</div></div>
+    </div>
+    <div class="admin-table-wrap">
+      <div class="admin-table-header"><h3>Pending Payment Verification</h3></div>
+      <table><thead><tr><th>Order ID</th><th>Customer</th><th>Amount</th><th>Method</th><th>Transaction ID</th><th>Action</th></tr></thead>
+      <tbody>${ORDERS.filter(o=>!o.confirmed&&o.status==='paid').map(o=>`
+        <tr><td class="td-name">${o.id}</td><td>${o.customer}</td><td>৳${o.total}</td><td>${o.payMethod}</td>
+        <td style="font-family:monospace;color:var(--lm)">${o.txnId}</td>
+        <td><div style="display:flex;gap:6px">
+          <button class="admin-btn admin-btn-g" onclick="confirmOrder('${o.id}');renderAdminPayments()">✓ Confirm</button>
+          <button class="admin-btn admin-btn-r" onclick="updateStatus('${o.id}','cancelled');renderAdminPayments()">✗ Reject</button>
+        </div></td></tr>`).join('')||`<tr><td colspan="6" style="text-align:center;color:rgba(255,255,255,.3);padding:32px">No pending payments 🎉</td></tr>`}
+      </tbody></table>
+    </div>
+    <div class="admin-table-wrap">
+      <div class="admin-table-header"><h3>Payment Settings</h3></div>
+      <div style="padding:20px">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div class="admin-fg"><label class="admin-fi-label">bKash Number</label><input class="admin-fi" type="text" value="${BKASH_NUM}" placeholder="bKash number"/></div>
+          <div class="admin-fg"><label class="admin-fi-label">Nagad Number</label><input class="admin-fi" type="text" value="${NAGAD_NUM}" placeholder="Nagad number"/></div>
+        </div>
+        <div style="margin-top:8px;display:flex;align-items:center;gap:10px">
+          <div class="toggle-wrap"><div class="toggle on" onclick="this.classList.toggle('on')"></div><span style="font-size:13px;color:rgba(255,255,255,.6)">bKash enabled</span></div>
+          <div class="toggle-wrap"><div class="toggle on" onclick="this.classList.toggle('on')"></div><span style="font-size:13px;color:rgba(255,255,255,.6)">Nagad enabled</span></div>
+          <div class="toggle-wrap"><div class="toggle on" onclick="this.classList.toggle('on')"></div><span style="font-size:13px;color:rgba(255,255,255,.6)">COD enabled</span></div>
+        </div>
+        <button class="admin-btn admin-btn-g" style="margin-top:14px" onclick="toast('Payment settings saved! ✓')">Save Settings</button>
+      </div>
+    </div>`;
+}
+</script>
+</body>
+</html>
